@@ -1,0 +1,152 @@
+CREATE DATABASE eventx;
+
+USE eventx;
+
+CREATE TABLE event (
+    event_id INT PRIMARY KEY AUTO_INCREMENT,
+    event_name VARCHAR(50) NOT NULL,
+    event_date DATE NOT NULL,
+    event_description VARCHAR(255) NOT NULL,
+    event_time TIME NOT NULL,
+    presenter_id INT NOT NULL,
+    room_id INT NOT NULL,
+    FOREIGN KEY (presenter_id) REFERENCES presenter (presenter_id),
+    FOREIGN KEY (room_id) REFERENCES room (room_id),
+    INDEX (event_name)
+);
+select * from event;
+drop table event;
+
+INSERT INTO event (event_name, event_date, event_description, event_time) 
+VALUES ('Conference on AI', '2024-04-15', 'Join us for a deep dive into AI technologies', '10:00:00');
+
+INSERT INTO event (event_name, event_date, event_description, event_time) 
+VALUES ('Workshop on Data Management', '2024-05-20', 'Hands-on experience with data analysis techniques', '14:00:00');
+
+CREATE TABLE event_list (
+	event_name VARCHAR(50) NOT NULL,
+    user_id INT NOT NULL,
+    FOREIGN KEY (event_name) REFERENCES event (event_name),
+    FOREIGN KEY (user_id) REFERENCES user (user_id)
+);
+select * from event_list;
+drop table event_list;
+
+CREATE TABLE presenter (
+    presenter_id INT PRIMARY KEY AUTO_INCREMENT,
+    presenter_fname VARCHAR(20) NOT NULL,
+    presenter_lname VARCHAR(20) NOT NULL,
+    presenter_title VARCHAR(20),
+    presenter_bio VARCHAR(255)
+);
+select * from presenter;
+drop table presenter;
+
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio)
+VALUES ('John', 'Doe', 'AI Expert', 'John Doe is a seasoned AI researcher with years of experience.');
+
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio)
+VALUES ('Jane', 'Smith', 'Data Scientist', 'Jane Smith is a data scientist specializing in machine learning.');
+
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('Kevin', 'Smith', 'Senior Analyst', 'John Smith is a seasoned analyst with over 10 years of experience in finance.');
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('Emily', 'Johnson', 'Marketing Manager', 'Emily Johnson is an expert in marketing strategies and has successfully led several campaigns for top-tier companies.');
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('Michael', 'Williams', 'Software Engineer', 'Michael Williams is a skilled software engineer specializing in web development and cloud technologies.');
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('Jessica', 'Brown', 'Data Scientist', 'Jessica Brown is a data science enthusiast with expertise in machine learning and predictive analytics.');
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('David', 'Jones', 'HR Director', 'David Jones has a vast experience in human resource management and organizational development.');
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('Sarah', 'Miller', 'Product Manager', 'Sarah Miller is a product management expert with a passion for creating innovative solutions.');
+INSERT INTO presenter (presenter_fname, presenter_lname, presenter_title, presenter_bio) VALUES ('Rachel', 'Martinez', 'UX/UI Designer', 'Rachel Martinez is a talented UX/UI designer known for her intuitive and user-friendly designs.');
+
+
+CREATE TABLE room (
+    room_id INT PRIMARY KEY AUTO_INCREMENT,
+    room_number INT NOT NULL,
+    availability BOOLEAN DEFAULT TRUE,
+    capacity INT NOT NULL,
+    venue_id INT NOT NULL,
+    FOREIGN KEY (venue_id) REFERENCES venue(venue_id)
+);
+select * from room;
+drop table room;
+
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (101, TRUE, 50, 1);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (102, TRUE, 30, 1);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (201, TRUE, 40, 2);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (202, TRUE, 25, 2);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (301, TRUE, 60, 2);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (302, TRUE, 35, 2);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (401, TRUE, 70, 3);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (402, TRUE, 10, 3);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (501, TRUE, 15, 3);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (502, TRUE, 55, 3);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (601, TRUE, 90, 4);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (602, TRUE, 65, 4);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (701, TRUE, 100, 4);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (702, TRUE, 75, 4);
+INSERT INTO room (room_number, availability, capacity, venue_id) VALUES (801, TRUE, 110, 5);
+
+
+
+
+
+CREATE TABLE venue (
+    venue_id INT PRIMARY KEY AUTO_INCREMENT,
+    venue_name VARCHAR(255) NOT NULL
+);
+select * from venue;
+drop table venue;
+
+INSERT INTO venue (venue_name) VALUES ('Grand Ballroom Gardens');
+INSERT INTO venue (venue_name) VALUES ('Sapphire Hall');
+INSERT INTO venue (venue_name) VALUES ('Emerald Plaza');
+INSERT INTO venue (venue_name) VALUES ('Sunset Terrace');
+INSERT INTO venue (venue_name) VALUES ('Crystal Pavilion');
+
+
+
+
+CREATE TABLE feedback (
+    feedback_id INT PRIMARY KEY AUTO_INCREMENT,
+    event_id INT,
+    user_id INT,
+    description VARCHAR(255) NOT NULL,
+    rating INT NOT NULL,
+    FOREIGN KEY (event_id) REFERENCES event (event_id),
+    FOREIGN KEY (user_id) REFERENCES user (user_id)
+);
+select * from feedback;
+drop table feedback;
+
+
+CREATE TABLE user (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(15) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+select * from user;
+drop table user;
+
+
+CREATE TABLE user_role (
+    user_id INT,
+    role_id INT,
+    FOREIGN KEY (user_id) REFERENCES user(user_id),
+    FOREIGN KEY (role_id) REFERENCES role(role_id)
+);drop table user_role;
+select * from user_role;
+
+
+CREATE TABLE role (
+    role_id INT PRIMARY KEY AUTO_INCREMENT,
+    role_type VARCHAR(20) NOT NULL
+);select * from role;
+drop table role;
+
+
+
+
+
+
+
+
+
+
